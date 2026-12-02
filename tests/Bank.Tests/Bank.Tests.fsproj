@@ -1,0 +1,32 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <IsPackable>false</IsPackable>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Compile Include="Generators.fs" />
+    <Compile Include="DomainTests.fs" />
+    <Compile Include="EventStoreTests.fs" />
+    <Compile Include="ServiceTests.fs" />
+    <Compile Include="SagaTests.fs" />
+    <Compile Include="ProjectionTests.fs" />
+    <Compile Include="PropertyTests.fs" />
+    <Compile Include="ApiTests.fs" />
+    <Compile Include="Main.fs" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Expecto" Version="11.1.1" />
+    <PackageReference Include="Expecto.FsCheck" Version="11.1.1" />
+    <PackageReference Include="FsCheck" Version="3.3.2" />
+    <PackageReference Include="Microsoft.AspNetCore.TestHost" Version="8.0.10" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\Bank\Bank.fsproj" />
+    <ProjectReference Include="..\..\src\Bank.Api\Bank.Api.fsproj" />
+  </ItemGroup>
+
+</Project>

@@ -1,0 +1,21 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <GenerateDocumentationFile>false</GenerateDocumentationFile>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Compile Include="Prelude.fs" />
+    <Compile Include="Domain.fs" />
+    <Compile Include="Transfer.fs" />
+    <Compile Include="EventStore.fs" />
+    <Compile Include="Serialization.fs" />
+    <Compile Include="FileEventStore.fs" />
+    <Compile Include="Snapshots.fs" />
+    <Compile Include="AccountService.fs" />
+    <Compile Include="TransferSaga.fs" />
+    <Compile Include="Projections.fs" />
+    <Compile Include="BankApp.fs" />
+  </ItemGroup>
+
+</Project>
