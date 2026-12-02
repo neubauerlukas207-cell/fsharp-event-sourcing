@@ -1,0 +1,40 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    env:
+      DOTNET_NOLOGO: true
+      DOTNET_CLI_TELEMETRY_OPTOUT: true
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-dotnet@v6
+        with:
+          dotnet-version: '8.0.x'
+          cache: true
+          cache-dependency-path: '**/*.fsproj'
+
+      - name: Nástroje (Fantomas)
+        run: dotnet tool restore
+
+      - name: Kontrola formátování
+        run: dotnet fantomas --check src tests
+
+      - name: Build
+        run: dotnet build -c Release
+
+      - name: Testy (Expecto + FsCheck)
+        run: dotnet run --project tests/Bank.Tests -c Release --no-build -- --summary --no-spinner
+
+      - name: Smoke test API (převod, zůstatky, restart)
+        run: ./scripts/smoke.sh
